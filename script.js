@@ -107,113 +107,36 @@ function animateConfetti() {
 document.getElementById("confetti-btn").addEventListener("click", () => launchConfetti(130));
 
 // ================================
-// 3. MÚSICA INFANTIL ALEGRE (WEB AUDIO API)
-//    Melodía estilo xilófono / cajita musical para niños (100% offline/online)
+// 3. MÚSICA DE FONDO (musica.mpeg)
 // ================================
-class KidsMusicPlayer {
-  constructor() {
-    this.ctx = null;
-    this.isPlaying = false;
-    this.timerId = null;
-    this.step = 0;
-
-    // Frecuencias (Hz) de una melodía alegre y juguetona en Do Mayor
-    this.notes = {
-      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, C6: 1046.50,
-    };
-
-    // Secuencia alegre de 32 pasos (corcheas a ~132 BPM)
-    this.melody = [
-      ["C5", "C4"], ["E5", null], ["G5", "G4"], ["E5", null],
-      ["A5", "F4"], ["G5", null], ["E5", "C4"], ["C5", null],
-      ["D5", "G4"], ["E5", null], ["F5", "D4"], ["D5", null],
-      ["E5", "C4"], ["G5", null], ["C6", "G4"], [null, null],
-
-      ["G5", "C4"], ["E5", null], ["C5", "G4"], ["E5", null],
-      ["F5", "F4"], ["A5", null], ["G5", "C4"], ["E5", null],
-      ["D5", "G4"], ["F5", null], ["E5", "G4"], ["D5", null],
-      ["C5", "C4"], ["E5", null], ["C5", "C4"], [null, null],
-    ];
-  }
-
-  ensureContext() {
-    if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      this.ctx = new AudioCtx();
-    }
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume();
-    }
-  }
-
-  playTone(freq, duration, volume, type = "triangle") {
-    if (!this.ctx || !freq) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
-  }
-
-  tick() {
-    if (!this.isPlaying) return;
-    const [lead, bass] = this.melody[this.step % this.melody.length];
-
-    if (lead && this.notes[lead]) {
-      // Sonido brillante tipo xilófono infantil
-      this.playTone(this.notes[lead], 0.34, 0.14, "sine");
-      this.playTone(this.notes[lead] * 2, 0.16, 0.03, "triangle");
-    }
-    if (bass && this.notes[bass]) {
-      // Acompañamiento suave
-      this.playTone(this.notes[bass], 0.42, 0.07, "triangle");
-    }
-
-    this.step++;
-  }
-
-  start() {
-    this.ensureContext();
-    if (this.isPlaying) return;
-    this.isPlaying = true;
-    this.tick();
-    this.timerId = setInterval(() => this.tick(), 230);
-    updateMusicUI(true);
-  }
-
-  stop() {
-    this.isPlaying = false;
-    if (this.timerId) {
-      clearInterval(this.timerId);
-      this.timerId = null;
-    }
-    updateMusicUI(false);
-  }
-
-  toggle() {
-    if (this.isPlaying) {
-      this.stop();
-    } else {
-      this.start();
-    }
-  }
-}
-
-const player = new KidsMusicPlayer();
+const bgMusic = document.getElementById("bg-music");
 const musicBtn = document.getElementById("music-btn");
 const musicLabel = document.getElementById("music-label");
+
+const player = {
+  start() {
+    bgMusic.volume = 0.7;
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => updateMusicUI(true))
+        .catch(() => updateMusicUI(false));
+    } else {
+      updateMusicUI(true);
+    }
+  },
+  stop() {
+    bgMusic.pause();
+    updateMusicUI(false);
+  },
+  toggle() {
+    if (bgMusic.paused) {
+      this.start();
+    } else {
+      this.stop();
+    }
+  },
+};
 
 function updateMusicUI(playing) {
   musicBtn.classList.toggle("playing", playing);
