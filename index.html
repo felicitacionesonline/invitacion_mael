@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎓 Graduación de Kínder — Mael Martinez Rojas</title>
+  <meta name="description" content="¡Acompáñanos a celebrar la graduación de kínder de Mael Martinez Rojas! 5 de Diciembre a las 20:00 PM." />
+
+  <!-- Portada para compartir enlace por WhatsApp / Redes Sociales (Open Graph) -->
+  <!-- NOTA: Al subir la carpeta a internet (GitHub Pages, Netlify, Vercel), reemplaza "portada-whatsapp.jpg" por tu enlace completo https://tu-sitio.com/portada-whatsapp.jpg para asegurar que WhatsApp cargue la imagen siempre -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Graduación de Kínder — Mael" />
+  <meta property="og:title" content="🎓 ¡Me Gradúo de Kínder! — Mael Martinez Rojas" />
+  <meta property="og:description" content="Te invito a celebrar mi graduación de kínder 💙💛 📅 Sábado 5 de Diciembre • 🕗 20:00 PM. ¡Toca el enlace para ver fotos, música y la ubicación!" />
+  <meta property="og:image" content="portada-whatsapp.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Invitación de Graduación de Kínder de Mael Martinez Rojas" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎓 ¡Me Gradúo de Kínder! — Mael Martinez Rojas" />
+  <meta name="twitter:description" content="📅 5 de Diciembre • 🕗 20:00 PM. ¡Toca para ver la invitación y ubicación!" />
+  <meta name="twitter:image" content="portada-whatsapp.jpg" />
+
+  <meta name="theme-color" content="#0F3D91" />
+
+  <!-- Fuentes amigables e infantiles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo de confeti -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de bienvenida para activar música y animación -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-cap" aria-hidden="true">🎓</div>
+      <span class="welcome-badge">Invitación Especial</span>
+      <h1 id="welcome-title">¡Me Gradúo de Kínder!</h1>
+      <p class="welcome-name">Mael Martinez Rojas</p>
+      <p class="welcome-hint">Toca el botón para abrir tu invitación y escuchar la música</p>
+      <button id="open-invitation-btn" class="btn-primary btn-pulse" type="button">
+        <span>Abrir Invitación</span>
+        <span aria-hidden="true">🎉</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Botón flotante de música -->
+  <button id="music-btn" class="music-btn" type="button" aria-label="Reproducir o pausar música infantil" aria-pressed="false">
+    <span class="music-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="music-label">Música: Off</span>
+  </button>
+
+  <!-- Decoración de fondo flotante -->
+  <div class="floating-shapes" aria-hidden="true">
+    <span class="shape shape-1">⭐</span>
+    <span class="shape shape-2">🎈</span>
+    <span class="shape shape-3">🎓</span>
+    <span class="shape shape-4">✨</span>
+    <span class="shape shape-5">🌟</span>
+    <span class="shape shape-6">🎈</span>
+  </div>
+
+  <main class="container">
+    <!-- PORTADA / HERO -->
+    <header class="hero-card">
+      <div class="bunting" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="pill-badge">🎓 Graduación de Kínder 2026</div>
+
+      <div class="portrait-wrapper">
+        <div class="portrait-ring">
+          <img src="mael2.jpeg" alt="Mael Martinez Rojas con su uniforme azul y amarillo de kínder" class="portrait-img" />
+        </div>
+        <div class="cap-sticker" aria-hidden="true">🎓</div>
+      </div>
+
+      <h1 class="hero-title">¡Lo Logré, Me Gradúo!</h1>
+      <h2 class="graduate-name">MAEL MARTINEZ ROJAS</h2>
+
+      <p class="hero-message">
+        Con mucha alegría, risas y aprendizajes termino esta hermosa etapa de kínder.
+        ¡Quiero celebrar contigo este día tan especial!
+      </p>
+
+      <div class="hero-actions">
+        <a href="#detalles" class="btn-primary">Ver Detalles 📅</a>
+        <button id="confetti-btn" class="btn-secondary" type="button">¡Lanzar Confeti! 🎊</button>
+      </div>
+    </header>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="section-card countdown-section" aria-labelledby="countdown-title">
+      <h2 id="countdown-title" class="section-title">⏳ Falta muy poco</h2>
+      <div id="countdown" class="countdown-grid">
+        <div class="time-box">
+          <span id="days" class="time-number">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span id="hours" class="time-number">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span id="minutes" class="time-number">00</span>
+          <span class="time-label">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span id="seconds" class="time-number">00</span>
+          <span class="time-label">Segundos</span>
+        </div>
+      </div>
+      <p id="countdown-status" class="countdown-status"></p>
+    </section>
+
+    <!-- DETALLES DEL EVENTO -->
+    <section id="detalles" class="section-card details-section" aria-labelledby="details-title">
+      <h2 id="details-title" class="section-title">🎈 Detalles de la Celebración</h2>
+
+      <div class="details-grid">
+        <article class="detail-item">
+          <div class="detail-icon" aria-hidden="true">📅</div>
+          <h3>Fecha</h3>
+          <p class="detail-main">Sábado, 5 de Diciembre</p>
+          <p class="detail-sub">2026</p>
+        </article>
+
+        <article class="detail-item">
+          <div class="detail-icon" aria-hidden="true">🕗</div>
+          <h3>Hora</h3>
+          <p class="detail-main">20:00 PM</p>
+          <p class="detail-sub">¡Sé puntual para no perderte nada!</p>
+        </article>
+
+        <article class="detail-item detail-location">
+          <div class="detail-icon" aria-hidden="true">📍</div>
+          <h3>Ubicación</h3>
+          <p class="detail-main">Lugar del Evento</p>
+          <p class="detail-sub">Haz clic abajo para abrir la ruta exacta en Google Maps</p>
+          <a
+            href="https://maps.app.goo.gl/CvRXDiYxfn6nY98j7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-map"
+          >
+            <span>Abrir en Google Maps</span>
+            <span aria-hidden="true">🗺️</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE FOTOS -->
+    <section class="section-card gallery-section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="section-title">📸 Recuerdos de Mael</h2>
+      <p class="section-subtitle">Toca una foto para verla en grande</p>
+
+      <div class="gallery-grid">
+        <figure class="polaroid" data-src="mael2.jpeg" data-caption="Mael listo para su graduación 💙💛">
+          <img src="mael2.jpeg" alt="Mael Martinez Rojas sonriendo con su uniforme de kínder" loading="lazy" />
+          <figcaption>¡Listo para celebrar! 🎓</figcaption>
+        </figure>
+
+        <figure class="polaroid" data-src="mael1.jpeg" data-caption="Orgulloso abanderado de kínder ⭐">
+          <img src="mael1.jpeg" alt="Mael Martinez Rojas con su banda tricolor de kínder" loading="lazy" />
+          <figcaption>Un gran logro ⭐</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- MENSAJE FINAL -->
+    <section class="section-card rsvp-section" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title" class="section-title">💌 ¡Te Esperamos!</h2>
+      <p class="rsvp-text">
+        Tu presencia hará este día aún más inolvidable para <strong>Mael</strong>.
+        ¡Ven a celebrar con nosotros este hermoso logro! 🎓💙💛
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>Con mucho cariño • Graduación de Kínder de <strong>Mael Martinez Rojas</strong> 💙💛</p>
+    </footer>
+  </main>
+
+  <!-- Modal Lightbox para fotos -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar foto">✕</button>
+    <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
